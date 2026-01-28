@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QuranLife - Import Group</title>
+    <script>
+        // GitHub Pages serves 404.html for unknown paths
+        // We redirect to index.html with the path preserved as a query param
+        // This allows path-based URLs like /SHARECODE to work
+        const path = window.location.pathname;
+        const segments = path.split('/').filter(s => s.length > 0);
+
+        // Get the last segment as the share code
+        if (segments.length > 0) {
+            const code = segments[segments.length - 1];
+            // Redirect to index with code as query param
+            window.location.replace(window.location.origin + window.location.pathname.replace(code, '') + '?code=' + code);
+        } else {
+            window.location.replace(window.location.origin);
+        }
+    </script>
+</head>
+<body>
+    <p>Redirecting...</p>
+</body>
+</html>
